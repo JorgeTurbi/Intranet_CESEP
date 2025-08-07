@@ -1,0 +1,55 @@
+<div class="max-w-4xl mx-auto bg-white shadow rounded-xl p-6 space-y-6 my-12">
+  <h2 class="text-xl font-bold text-gray-900">Categorías de Documentos</h2>
+
+  <!-- Formulario -->
+  <form [formGroup]="categoryForm" class="grid md:grid-cols-3 gap-4">
+    <div class="md:col-span-1">
+      <label class="block text-sm font-medium mb-1">Nombre</label>
+      <input formControlName="name" type="text" class="border w-full px-3 py-2 rounded-md" placeholder="Ej: Manual" />
+    </div>
+
+    <div class="md:col-span-1">
+      <label class="block text-sm font-medium mb-1">Descripción</label>
+      <input formControlName="description" type="text" class="border w-full px-3 py-2 rounded-md" placeholder="Opcional" />
+    </div>
+
+    <div class="md:col-span-1 flex items-center space-x-2 mt-6">
+      <label class="flex items-center space-x-2 text-sm">
+        <input type="checkbox" formControlName="isActive" class="w-4 h-4" />
+        <span>Activo</span>
+      </label>
+      <button type="button" (click)="addCategory()" class="ml-auto bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md flex items-center gap-2">
+        <lucide-angular [img]="Plus" class="h-4 w-4"></lucide-angular> Agregar
+      </button>
+    </div>
+  </form>
+
+  <!-- Tabla de categorías -->
+  <table class="min-w-full text-sm border rounded-md overflow-hidden">
+    <thead class="bg-gray-100 text-gray-700">
+      <tr>
+        <th class="px-4 py-2 text-left">Nombre</th>
+        <th class="px-4 py-2 text-left">Descripción</th>
+        <th class="px-4 py-2 text-left">Estado</th>
+        <th class="px-4 py-2 text-left">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let cat of categories" class="border-t hover:bg-gray-50">
+        <td class="px-4 py-2 font-medium">{{ cat.nombre }}</td>
+        <td class="px-4 py-2">{{ cat.descripcion || '—' }}</td>
+        <td class="px-4 py-2">
+          <span [class.text-green-600]="cat.isActive" [class.text-red-600]="!cat.isActive">
+            {{ cat.isActive ? 'Activa' : 'Inactiva' }}
+          </span>
+        </td>
+        <td class="px-4 py-2">
+          <button (click)="deleteCategory(cat.id!)" class="text-red-600 hover:text-red-800 flex items-center gap-1">
+            <lucide-angular [img]="Trash2" class="h-4 w-4"></lucide-angular> Eliminar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+

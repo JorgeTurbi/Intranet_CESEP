@@ -1,0 +1,157 @@
+<div class="flex justify-center items-start w-full">
+  <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-6 max-w-5xl w-full space-y-6">
+
+    <!-- Encabezado y botón -->
+    <div *ngIf="isLogin" class="flex items-center justify-between">
+      <h1 class="text-2xl font-bold text-gray-900">Comunicación</h1>
+      <button
+        class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-md flex items-center gap-2"
+        (click)="isCreateOpen = true"
+      >
+        <lucide-angular [img]="Plus" class="w-4 h-4" /> Publicar Noticia
+      </button>
+    </div>
+
+    <!-- Modal de creación -->
+    <div
+      *ngIf="isCreateOpen"
+      class="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50"
+    >
+      <div class="bg-white rounded-lg max-w-2xl w-full p-6">
+        <h2 class="text-xl font-semibold mb-1">Crear Nueva Publicación</h2>
+        <p class="text-sm text-gray-500 mb-4">
+          Completa la información para publicar una nueva noticia.
+        </p>
+
+        <form [formGroup]="createForm" (ngSubmit)="handleCreateNews()" class="space-y-4">
+          <div class="space-y-1">
+            <label class="font-medium text-sm">Título</label>
+            <input
+              formControlName="title"
+              placeholder="Ingresa el título de la noticia"
+              class="border px-3 py-2 w-full rounded-md"
+            />
+          </div>
+
+          <div class="space-y-1">
+            <label class="font-medium text-sm">Categoría</label>
+            <select formControlName="category" class="border px-3 py-2 w-full rounded-md">
+              <option value="">Selecciona una categoría</option>
+              <option *ngFor="let cat of categories" [value]="cat.nombre">{{ cat.nombre }}</option>
+            </select>
+          </div>
+
+          <div class="space-y-1">
+            <label class="font-medium text-sm">Contenido</label>
+            <textarea
+              rows="6"
+              formControlName="content"
+              placeholder="Escribe el contenido de la noticia..."
+              class="border px-3 py-2 w-full rounded-md"
+            ></textarea>
+          </div>
+
+          <div class="space-y-1">
+            <label class="font-medium text-sm">Imagen (opcional)</label>
+            <input
+              type="text"
+              formControlName="image"
+              placeholder="URL de imagen"
+              class="border px-3 py-2 w-full rounded-md"
+            />
+          </div>
+
+          <div class="flex justify-end space-x-2">
+            <button
+              type="button"
+              class="border px-4 py-2 rounded-md"
+              (click)="isCreateOpen = false"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-md"
+            >
+              Publicar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="flex items-center space-x-4">
+      <select [(ngModel)]="selectedCategory" class="border px-3 py-2 rounded-md w-48">
+        <option value="all">Todas las categorías</option>
+        <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.nombre }}</option>
+      </select>
+
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        placeholder="Buscar publicación"
+        class="border px-3 py-2 rounded-md flex-1"
+      />
+    </div>
+
+    <!-- Listado de noticias -->
+    <div class="grid gap-6">
+      <div
+        *ngFor="let item of filteredNews"
+        class="border rounded-lg overflow-hidden shadow-sm flex"
+      >
+        <div class="flex-1 p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-medium bg-blue-100 text-blue-800 px-2 py-1 rounded">
+              {{ item.category }}
+            </span>
+            <div class="flex items-center text-sm text-gray-500">
+              <lucide-angular [img]="Calendar" class="w-4 h-4 mr-1" />
+              {{ item.date }}
+            </div>
+          </div>
+
+          <h2 class="text-xl font-bold text-gray-900 mb-3">{{ item.title }}</h2>
+          <p class="text-gray-600 mb-4">{{ item.content }}</p>
+
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-gray-500">Por: {{ item.author }}</span>
+            <div class="flex items-center space-x-4">
+
+
+              <button class="text-sm text-gray-500 hover:text-gray-700 flex items-center gap-1">
+                <lucide-angular [img]="Share" class="h-4 w-4" /> Comparte tu idea
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="item.image" class="w-80 flex-shrink-0">
+          <img [src]="item.image" [alt]="item.title" class="w-full h-full object-cover" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Paginación -->
+<div class="flex justify-center mt-4 space-x-2">
+  <button
+    class="px-3 py-1 rounded border"
+    [class.bg-gray-300]="currentPage === 1"
+    (click)="currentPage = currentPage - 1"
+    [disabled]="currentPage === 1"
+  >
+    Anterior
+  </button>
+
+  <button
+    class="px-3 py-1 rounded border"
+    (click)="currentPage = currentPage + 1"
+    [disabled]="currentPage >= totalPages"
+  >
+    Siguiente
+  </button>
+</div>
+
+  </div>
+</div>

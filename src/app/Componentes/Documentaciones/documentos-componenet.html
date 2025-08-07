@@ -1,0 +1,145 @@
+<div class="flex justify-center items-start w-full my-12">
+  <div
+    class="bg-white rounded-2xl shadow-lg border border-gray-200 p-6 max-w-6xl w-full space-y-6">
+
+    <!-- Encabezado y botón de subir -->
+    <div  *ngIf="isLogin"class="flex items-center justify-between">
+      <h1 class="text-2xl font-bold text-gray-900">Documentos</h1>
+      <button
+        class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md flex items-center gap-2"
+        (click)="openUploadModal()">
+        <lucide-angular [img]="Upload" class="h-4 w-4"></lucide-angular>
+        Subir Documento
+      </button>
+    </div>
+
+    <!-- Modal de subida -->
+    <div
+      *ngIf="isUploadOpen"
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div class="bg-white rounded-lg p-6 max-w-lg w-full">
+        <h2 class="text-xl font-bold mb-2">Subir Nuevo Documento</h2>
+        <p class="text-gray-500 text-sm mb-4">
+          Completa la información del documento que deseas subir.
+        </p>
+
+        <form [formGroup]="formDocument" class="space-y-4">
+          <input type="file" accept=".pdf,.doc,.docx,.xls,.text,.png,.jpg,.jpeg"
+            required class="border w-full px-2 py-1 rounded-md"
+            (change)="onFileChange($event)" />
+          <div>
+            <label class="block text-sm font-medium mb-1">Nombre del
+              Documento</label>
+            <input type="text" formControlName="nombre"
+              placeholder="Ingresa el nombre" required
+              class="border w-full px-2 py-1 rounded-md" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Categoría</label>
+            <select formControlName="categoriaId"
+              class="border w-full px-2 py-1 rounded-md" required
+              formControlName="categoriaId" name="category">
+              <option value>Selecciona una categoría</option>
+              <option *ngFor="let cat of categories" [value]="cat.id">{{
+                cat.nombre }}</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Departamento</label>
+            <select formControlName="departamentoId"
+              class="border w-full px-2 py-1 rounded-md" required
+              formControlName="departamentoId" name="department">
+              <option value>Selecciona un departamento</option>
+              <option *ngFor="let dept of departments" [value]="dept.id">{{
+                dept.nombre }}</option>
+            </select>
+          </div>
+
+          <div class="flex justify-end space-x-2">
+            <button type="button" (click)="closeUploadModal()"
+              class="border px-3 py-1 rounded-md">
+              Cancelar
+            </button>
+            <button type="button" (click)="handleUpload()"
+              class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded-md">
+              Subir Documento
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Barra de búsqueda -->
+    <div class="relative">
+      <lucide-angular [img]="Search"
+        class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4"></lucide-angular>
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        placeholder="Buscar Documento"
+        class="border w-full px-3 py-2 rounded-md pl-10" />
+    </div>
+
+    <!-- Tabla de documentos -->
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+      <table class="min-w-full text-sm">
+        <thead class="bg-blue-600 text-white">
+          <tr>
+            <th class="px-4 py-2 text-left">Dirección</th>
+
+            <th class="px-4 py-2 text-left">Categoría</th>
+            <th class="px-4 py-2 text-left">Nombre</th>
+
+            <th class="px-4 py-2 text-left">Aciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let doc of filteredDocuments"
+            class="hover:bg-gray-50 border-b">
+            <td class="px-4 py-2 font-medium">{{ doc.departamento }}</td>
+            <td class="px-4 py-2">{{ doc.categoria }}</td>
+            <td routerLink
+              class="px-4 py-2 text-orange-600 hover:underline cursor-pointer">
+              <a [href]="doc.url"
+                class="text-orange-600 hover:underline">
+                {{ doc.nombre }}
+              </a>
+            </td>
+
+         <td class="px-4 py-2">
+  <a
+    [href]="baseUrl + doc.url"
+    target="_self"
+    class="bg-blue-600 hover:bg-blue-700 text-white px-2 py-1 text-xs rounded flex items-center">
+    <lucide-angular [img]="Eye" class="h-3 w-3 mr-1"></lucide-angular>
+    Ver
+  </a>
+</td>
+
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal de previsualización -->
+<!-- <div
+  *ngIf="isPreviewOpen"
+  class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+  <div class="bg-white rounded-lg p-4 w-full max-w-4xl h-[80vh] relative">
+    <button
+      class="absolute top-2 right-2 text-gray-600 hover:text-black"
+      (click)="isPreviewOpen = false">
+      ✖
+    </button>
+    <h2 class="text-xl font-bold mb-4">Previsualización del Documento</h2>
+    <iframe
+      ngIf="selectedDocumentUrl"
+      [src]="selectedDocumentUrl"
+      class="w-full h-full border rounded"
+      frameborder="0">
+    </iframe>
+  </div>
+</div> -->

@@ -1,0 +1,76 @@
+<div class="flex justify-center items-center min-h-screen bg-gray-100 p-6">
+  <div class="bg-white shadow-lg rounded-2xl max-w-lg w-full p-6 space-y-6">
+    <h2 class="text-2xl font-bold text-center text-gray-900">Registro de Usuario</h2>
+
+    <form [formGroup]="registerForm" class="space-y-4">
+  <!-- Cédula con botón de búsqueda -->
+      <div>
+        <label class="block text-sm font-medium mb-1">Cédula</label>
+        <div class="flex">
+          <input type="text" formControlName="cedula" class="border flex-1 px-3 py-2 rounded-l-md" placeholder="Ej: 001-1234567-8" />
+          <button type="button" (click)="buscarPorCedula()" class="bg-blue-600 hover:bg-blue-700 text-white px-3 rounded-r-md flex items-center justify-center">
+            <lucide-angular [img]="Search" class="h-4 w-4"></lucide-angular>
+          </button>
+        </div>
+        <div *ngIf="registerForm.get('cedula')?.invalid && registerForm.get('cedula')?.touched" class="text-red-500 text-xs mt-1">
+          La cédula es obligatoria
+        </div>
+      </div>
+      <!-- Nombres -->
+      <div>
+        <label class="block text-sm font-medium mb-1">Nombres</label>
+        <input type="text" formControlName="nombres" class="border w-full px-3 py-2 rounded-md" placeholder="Ingresa tus nombres" />
+        <div *ngIf="registerForm.get('nombres')?.invalid && registerForm.get('nombres')?.touched" class="text-red-500 text-xs mt-1">
+          Este campo es obligatorio
+        </div>
+      </div>
+
+      <!-- Apellidos -->
+      <div>
+        <label class="block text-sm font-medium mb-1">Apellidos</label>
+        <input type="text" formControlName="apellidos" class="border w-full px-3 py-2 rounded-md" placeholder="Ingresa tus apellidos" />
+        <div *ngIf="registerForm.get('apellidos')?.invalid && registerForm.get('apellidos')?.touched" class="text-red-500 text-xs mt-1">
+          Este campo es obligatorio
+        </div>
+      </div>
+
+
+
+      <!-- Correo -->
+      <div>
+        <label class="block text-sm font-medium mb-1">Correo</label>
+        <input type="email" formControlName="correo" class="border w-full px-3 py-2 rounded-md" placeholder="ejemplo@correo.com" />
+        <div *ngIf="registerForm.get('correo')?.invalid && registerForm.get('correo')?.touched" class="text-red-500 text-xs mt-1">
+          Ingresa un correo válido
+        </div>
+      </div>
+
+      <!-- Contraseña -->
+      <div>
+        <label class="block text-sm font-medium mb-1">Contraseña</label>
+        <input type="password" formControlName="contrasena" class="border w-full px-3 py-2 rounded-md" placeholder="********" />
+        <div *ngIf="registerForm.get('contrasena')?.invalid && registerForm.get('contrasena')?.touched" class="text-red-500 text-xs mt-1">
+          Mínimo 6 caracteres
+        </div>
+      </div>
+
+
+      <!-- Departamento -->
+      <div>
+        <label class="block text-sm font-medium mb-1">Departamento</label>
+        <select formControlName="departamentoid" class="border w-full px-3 py-2 rounded-md">
+          <option value="">Selecciona un departamento</option>
+          <option *ngFor="let dep of departamentos" [value]="dep.id">{{ dep.nombre }}</option>
+        </select>
+        <div *ngIf="registerForm.get('departamentoid')?.invalid && registerForm.get('departamentoid')?.touched" class="text-red-500 text-xs mt-1">
+          Selecciona un departamento
+        </div>
+      </div>
+
+      <!-- Botón de registro -->
+      <button type="button" (click)="onSubmit()" [disabled]="!registerForm.valid" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-md font-semibold">
+        Registrarse
+      </button>
+    </form>
+  </div>
+</div>
